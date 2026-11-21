@@ -119,6 +119,63 @@
     <priority>0.8</priority>
   </url>
 
+  <!-- Кейс: Akademia Mydlane Prezenty -->
+  <url>
+    <loc>https://www.fedandrii.me/case-akademia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-akademia"/>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/ua/case-akademia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-akademia"/>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/pl/case-akademia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-akademia"/>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/de/case-akademia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-akademia"/>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/ru/case-akademia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-akademia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-akademia"/>
+    <lastmod>2026-11-22</lastmod>
+    <priority>0.8</priority>
+  </url>
+
   <!-- Кейс: VelvetCake -->
   <url>
     <loc>https://www.fedandrii.me/case-confectionery</loc>
