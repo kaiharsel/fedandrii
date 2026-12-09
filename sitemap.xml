@@ -177,4 +177,61 @@
   </url>
 
 
+  <!-- Кейс: Antares Finance -->
+  <url>
+    <loc>https://www.fedandrii.me/case-antares</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-antares"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/ua/case-antares</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-antares"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/pl/case-antares</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-antares"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/de/case-antares</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-antares"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.fedandrii.me/ru/case-antares</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.fedandrii.me/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://www.fedandrii.me/ua/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://www.fedandrii.me/pl/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.fedandrii.me/de/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.fedandrii.me/ru/case-antares"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.fedandrii.me/case-antares"/>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
