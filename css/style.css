@@ -164,7 +164,13 @@ html.intro-ready .hero__scroll {
   font-weight: 700;
   color: var(--text);
   line-height: 1;
+  /* Невидимий, доки не прийде шрифт Tektur (див. js/script.js, прелоадер):
+     інакше відсотки спершу малювались запасним шрифтом і перескакували */
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
 }
+
+.preloader__count.is-ready { opacity: 1; }
 
 /* ============ PAGE VEIL (переходи між сторінками) ============ */
 /* Один лист грає обидві половини переходу: клік по внутрішньому посиланню
@@ -5037,19 +5043,19 @@ body .note-band {
    пів секунди підсвічується, і аж тоді відбувається перехід (див. модуль
    у js/script.js). Яскравість, а не масштаб: у героя кнопка вже зайнята
    власною анімацією появи, і transform там перебити нічим. */
-.tap-press {
+.tap-flash {
   filter: brightness(1.55);
   transition: filter 0.12s ease-out;
 }
 
-.tap-press--out {
+.tap-flash--out {
   filter: brightness(1);
   transition: filter 0.34s var(--ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tap-press,
-  .tap-press--out { filter: none; transition: none; }
+  .tap-flash,
+  .tap-flash--out { filter: none; transition: none; }
 }
 
 /* ============ ПОРТФОЛІО НАЇЖДЖАЄ НА ПОСЛУГИ (ПК) ============ */

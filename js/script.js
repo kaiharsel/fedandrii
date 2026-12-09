@@ -675,8 +675,25 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   // прийшла вперше, дві секунди дивилась на лічильник замість сайту, і це
   // єдине, що вона встигала побачити, перш ніж закрити вкладку. Ефект
   // завантаження лишається, але вже не коштує уваги.
+  // Цифри набрані шрифтом Tektur, а він приходить з Google трохи пізніше
+  // за сторінку. Поки його нема, браузер малював відсотки запасним шрифтом,
+  // і на очах вони перескакували на інший. Тепер лічильник невидимий і стоїть,
+  // доки шрифт не готовий (у кеші це миттєво), але не довше 1.5 с.
   var value = 0;
-  var timer = setInterval(function () {
+  var timer = null;
+  function start() {
+    if (timer) return;
+    count.classList.add("is-ready");
+    timer = setInterval(tick, 40);
+  }
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('700 1em "Tektur"', "0123456789%").then(start, start);
+    setTimeout(start, 1500);
+  } else {
+    start();
+  }
+
+  function tick() {
     value += value < 85
       ? Math.floor(Math.random() * 8) + 4
       : Math.floor(Math.random() * 5) + 2;
@@ -692,7 +709,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
       }, 140);
     }
     count.textContent = value + "%";
-  }, 40);
+  }
 })();
 
 // ===== Header: background on scroll (never hides) =====
@@ -721,26 +738,46 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   if (!burger || !nav) return;
 
   var lockedY = 0;
+  var unlockTimer = null;
+  var CLOSE_MS = 520;   // трохи довше за transform 0.5s у .nav
 
-  function setMenu(open) {
+  // Розблокування сторінки під меню: повернути прокрутку, позицію, шапку.
+  function unlock() {
+    clearTimeout(unlockTimer);
+    unlockTimer = null;
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    if (lockedY) { scrollToY(lockedY, false); }
+    if (header) { header.classList.remove("menu-open"); }
+    // In snap mode Lenis stays stopped: the snap engine drives scrolling.
+    // Restarting it here would let the wheel scroll freely again.
+    if (lenis) { lenis.start(); }
+  }
+
+  // now = true: розблокувати одразу (перехід за пунктом меню, де далі сам
+  // їде скрол до розділу). Інакше - вже після того, як штора доїхала вгору.
+  // Раніше розблокування йшло в ту саму мить, що й старт анімації закриття:
+  // телефон перемальовував усю сторінку під шторою саме на її перших кадрах,
+  // і штора смикалась замість плавно поїхати.
+  function setMenu(open, now) {
     nav.classList.toggle("open", open);
     burger.classList.toggle("open", open);
-    // Самого body{overflow:hidden} на iOS замало - свайп протікає, а з
-    // фіксованим <main> це крутить трек за непрозорою шторою. Тому ще й
-    // запамʼятовуємо позицію і повертаємо її при закритті.
-    if (open) { lockedY = sy(); }
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    document.body.style.overflow = open ? "hidden" : "";
-    if (!open && lockedY) { scrollToY(lockedY, false); }
-    if (header) {
-      header.classList.toggle("menu-open", open);
+    if (open) {
+      clearTimeout(unlockTimer);
+      unlockTimer = null;
+      // Самого body{overflow:hidden} на iOS замало - свайп протікає, а з
+      // фіксованим <main> це крутить трек за непрозорою шторою. Тому ще й
+      // запамʼятовуємо позицію і повертаємо її при закритті.
+      lockedY = sy();
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      if (header) { header.classList.add("menu-open"); }
+      if (lenis) { lenis.stop(); }
+      return;
     }
-    if (lenis) {
-      // In snap mode Lenis stays stopped: the snap engine drives scrolling.
-      // Restarting it here would let the wheel scroll freely again.
-      if (open) { lenis.stop(); }
-      else { lenis.start(); }
-    }
+    if (now) { unlock(); return; }
+    clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(unlock, CLOSE_MS);
   }
 
   burger.addEventListener("click", function () {
@@ -749,7 +786,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
 
   nav.querySelectorAll("a").forEach(function (link) {
     link.addEventListener("click", function () {
-      setMenu(false);
+      setMenu(false, true);
     });
   });
 
@@ -757,7 +794,7 @@ document.querySelectorAll('a[href^="#"]').forEach(function (link) {
   var mq = window.matchMedia("(min-width: 1025px)");
   if (mq.addEventListener) {
     mq.addEventListener("change", function (e) {
-      if (e.matches) setMenu(false);
+      if (e.matches) setMenu(false, true);
     });
   }
 })();
@@ -2447,20 +2484,38 @@ var SITE_LANGS = [
     return window.matchMedia("(hover: none) and (pointer: coarse)").matches;
   }
 
-  function press(el) {
+  // Два окремі стани. .tap-flash - короткий спалах яскравості (0.15 с).
+  // .tap-press - стрілка доїжджає до горизонталі і виїжджає лінія під
+  // написом; він тримається всі пів секунди до переходу, а якщо перехід є,
+  // то й до нової сторінки. Раніше обидва жили в одному класі, який знімався
+  // через 0.15 с: стрілка встигала рушити, тут же їхала назад, а повторний
+  // клік перед переходом запускав її ще раз - звідси смикання на телефоні.
+  function press(el, stay) {
     if (busy === el) return;
     busy = el;
-    el.classList.remove("tap-press--out");
-    el.classList.add("tap-press");
+    el.classList.remove("tap-flash--out");
+    el.classList.add("tap-press", "tap-flash");
     setTimeout(function () {
-      el.classList.remove("tap-press");
-      el.classList.add("tap-press--out");
+      el.classList.remove("tap-flash");
+      el.classList.add("tap-flash--out");
     }, 150);
     setTimeout(function () {
-      el.classList.remove("tap-press--out");
+      el.classList.remove("tap-flash--out");
+      if (!stay) el.classList.remove("tap-press");
       if (busy === el) busy = null;
     }, TAP_MS);
+    // Запобіжник: якщо перехід хтось скасував (наприклад, вибір тієї самої
+    // мови), стрілка не лишається повернутою назавжди.
+    if (stay) setTimeout(function () { el.classList.remove("tap-press"); }, 3000);
   }
+
+  // Повернення кнопкою "Назад" показує сторінку з кешу такою, як її лишили:
+  // знімаємо натиснутий стан, щоб стрілка не застигла повернутою.
+  window.addEventListener("pageshow", function () {
+    var held = document.querySelectorAll(".tap-press");
+    for (var i = 0; i < held.length; i++) held[i].classList.remove("tap-press");
+    busy = null;
+  });
 
   // Відгук на дотик вмикає лише справжній дотик, тобто click. Раніше він
   // вмикався за 120 мс після pointerdown, і досить було на мить затримати
@@ -2475,18 +2530,21 @@ var SITE_LANGS = [
     if (!touch || !coarse()) return;
     var el = e.target.closest ? e.target.closest(SEL) : null;
     if (!el) return;
-    press(el);
 
-    if (el.tapGo) { el.tapGo = false; return; }  // це наш власний повторний клік
-    if (el.tagName !== "A") return;              // кнопки спрацьовують одразу
-    var href = el.getAttribute("href");
-    if (!href || href.charAt(0) === "#") return; // якорі веде плавна прокрутка
-    if (el.target === "_blank" || el.hasAttribute("download")) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    // Наш власний повторний клік: анімація вже відіграла, вдруге не запускаємо
+    if (el.tapGo) { el.tapGo = false; return; }
 
-    var url;
-    try { url = new URL(href, location.href); } catch (err) { return; }
-    if (url.origin !== location.origin) return;  // чужий сайт не тримаємо
+    // Кнопки, якорі (їх веде плавна прокрутка), нові вкладки і чужі сайти
+    // отримують лише відгук, і клік іде одразу. Свою сторінку тримаємо.
+    var url = null;
+    var href = el.tagName === "A" ? el.getAttribute("href") : null;
+    if (href && href.charAt(0) !== "#" && el.target !== "_blank" && !el.hasAttribute("download") &&
+        !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+      try { url = new URL(href, location.href); } catch (err) { url = null; }
+      if (url && url.origin !== location.origin) url = null;
+    }
+    press(el, !!url);
+    if (!url) return;
 
     // Не женемо location.href самі, а через півсекунди повторюємо той самий
     // клік: так він проходить усі решта обробників заново і будь-хто з них
